@@ -1,13 +1,12 @@
 import streamlit as st 
 import numpy as np 
-import pickle 
+import os
+from joblib import load
 
+BASE_DIR = os.path.dirname(__file__)
 
-with open("rf.plk","rb") as f:
-	model = pickle.load(f)
-
-with open("rf_scaler.plk","rb") as f :
-	scaler = pickle.load(f)
+model = load(os.path.join(BASE_DIR, "rf.pkl"))
+scaler = load(os.path.join(BASE_DIR, "rf_scaler.pkl"))
 
 
 st.title("Booking Cancellation Prediction System")
@@ -85,3 +84,4 @@ if st.button("Predict"):
 		st.error(f"⚠ Booking will be Cancelled")
 	else:
 		st.success(f"✅ Booking will NOT be Cancelled")
+
